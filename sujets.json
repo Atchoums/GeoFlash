@@ -900,5 +900,87 @@
         "explication": "Le processus de séparation chimique utilise des acides puissants et génère des déchets radioactifs et toxiques importants."
       }
     ]
+  },
+  {
+    "id": "constellations-satellites-espace",
+    "jour": 12,
+    "categorie": "Espace",
+    "tempsLecture": "2 min",
+    "localisation": "Orbite basse terrestre",
+    "map": {
+      "lat": 0.0,
+      "lng": 0.0,
+      "zoom": 3,
+      "label": "Orbite Basse"
+    },
+    "titre": "La ruée vers l'espace : la saturation de l'orbite basse",
+    "resume": "La multiplication exponentielle des satellites commerciaux pose des défis géopolitiques et environnementaux majeurs pour l'humanité.",
+    "contexte": {
+      "chiffre": "10 000+",
+      "legende": "Nombre de satellites actifs en orbite basse, un chiffre qui a quadruplé en quelques années.",
+      "details": "L'arrivée de méga-constellations comme Starlink révolutionne les télécommunications mondiales mais transforme l'espace en une zone de non-droit encombrée. Les collisions potentielles et la pollution lumineuse menacent à la fois l'astronomie et la sécurité des futures missions spatiales."
+    },
+    "acteurs": [
+      {
+        "nom": "SpaceX (USA)",
+        "role": "Pionnier des méga-constellations avec Starlink, dominant largement le marché mondial du lancement et de la connectivité."
+      },
+      {
+        "nom": "Agence Spatiale Européenne",
+        "role": "S'efforce de développer son autonomie stratégique et son propre système de constellation sécurisé (IRIS²)."
+      },
+      {
+        "nom": "Chine",
+        "role": "Développe des projets alternatifs massifs comme la constellation Guowang pour rivaliser avec la suprématie américaine."
+      }
+    ],
+    "enjeuDemain": {
+      "titre": "Le syndrome de Kessler et la souveraineté orbitale",
+      "texte": "Le risque de saturation et de collisions en chaîne pourrait rendre certaines orbites inutilisables pour des décennies. La régulation de ce Far West spatial devient un enjeu de sécurité nationale et internationale crucial."
+    },
+    "pourAllerPlusLoin": [
+      {
+        "type": "Vidéo",
+        "titre": "La saturation de l'orbite terrestre et le syndrome de Kessler",
+        "url": "https://www.youtube.com/results?search_query=syndrome+de+kessler+espace"
+      },
+      {
+        "type": "Article",
+        "titre": "Article Wikipédia sur les débris spatiaux",
+        "url": "https://fr.wikipedia.org/wiki/D%C3%A9bris_spatial"
+      }
+    ],
+    "quiz": [
+      {
+        "question": "Comment appelle-t-on le scénario où une collision en chaîne rendrait l'orbite inutilisable ?",
+        "options": [
+          "L'effet Domino",
+          "Le syndrome de Kessler",
+          "La barrière de Van Allen"
+        ],
+        "reponse": 1,
+        "explication": "Le syndrome de Kessler décrit un scénario où la densité des objets en orbite basse est telle que des collisions créent des débris multipliant les risques."
+      },
+      {
+        "question": "Quel pays développe la constellation concurrente majeure nommée Guowang ?",
+        "options": [
+          "L'Inde",
+          "La Chine",
+          "La Russie"
+        ],
+        "reponse": 1,
+        "explication": "La Chine investit massivement pour concurrencer les acteurs occidentaux avec ses propres projets de méga-constellations."
+      },
+      {
+        "question": "Quelle est la principale orbite concernée par les méga-constellations internet ?",
+        "options": [
+          "L'orbite géostationnaire",
+          "L'orbite basse (LEO)",
+          "L'orbite héliosynchrone"
+        ],
+        "reponse": 1,
+        "explication": "L'orbite basse (Low Earth Orbit) est privilégiée car elle permet de réduire la latence des communications internet."
+      }
+    ]
   }
 ]
