@@ -1,6 +1,11 @@
 import './firebase.js';
 import { GRADES, SHOP_ITEMS, STORAGE_KEYS, TOTAL_CARDS } from './data.js';
-import { calculateQuizXP, GENERAL_QUIZ_QUESTION_COUNT, selectRandomQuestions } from './quiz.js';
+import {
+  calculateQuizXP,
+  GENERAL_QUIZ_QUESTION_COUNT,
+  selectRandomQuestions,
+  shuffleQuestionOptions
+} from './quiz.js';
 import {
   addXP,
   getAvailableXP,
@@ -16,7 +21,7 @@ import {
 let SUJETS = [];
 let currentTopicIndex = 0;
 let currentCardIndex = 0;
-let quizState = { questionIndex: 0, score: 0, answered: false };
+let quizState = { questions: [], questionIndex: 0, score: 0, answered: false };
 let generalQuizState = { questions: [], questionIndex: 0, score: 0, answered: false };
 let heroMap = null;
 let heroMapUnlocked = false;
@@ -86,9 +91,17 @@ function selectInitialTopic() {
 function renderTopic(index) {
   currentTopicIndex = index;
   currentCardIndex = 0;
-  quizState = { questionIndex: 0, score: 0, answered: false };
 
   const topic = SUJETS[index];
+  // Les réponses sont mélangées une fois par sujet affiché : la bonne
+  // réponse ne tombe plus toujours au milieu, et son ordre reste stable
+  // pendant qu'on répond aux questions du sujet.
+  quizState = {
+    questions: topic.quiz.map(question => shuffleQuestionOptions(question)),
+    questionIndex: 0,
+    score: 0,
+    answered: false
+  };
   const labelEl = document.getElementById('topic-day-label');
   if (labelEl) labelEl.textContent = `Jour ${topic.jour} • ${topic.categorie}`;
 
@@ -328,8 +341,8 @@ function renderQuiz() {
   const topic = SUJETS[currentTopicIndex];
   const container = document.getElementById('quiz-content');
 
-  if (quizState.questionIndex >= topic.quiz.length) {
-    const total = topic.quiz.length;
+  if (quizState.questionIndex >= quizState.questions.length) {
+    const total = quizState.questions.length;
     const score = quizState.score;
     const isFirstTime = markTopicCompleted(topic.id);
 
@@ -410,12 +423,12 @@ function renderQuiz() {
     return;
   }
 
-  const q = topic.quiz[quizState.questionIndex];
+  const q = quizState.questions[quizState.questionIndex];
   container.innerHTML = `
     <div class="rounded-3xl bg-geo-card border border-slate-800 p-5 space-y-4 shadow-xl">
       <div class="flex items-center justify-between">
         <span class="text-xs font-bold uppercase tracking-widest text-geo-amber">Quiz Express</span>
-        <span class="text-xs font-semibold text-geo-muted">Question ${quizState.questionIndex + 1} / ${topic.quiz.length}</span>
+        <span class="text-xs font-semibold text-geo-muted">Question ${quizState.questionIndex + 1} / ${quizState.questions.length}</span>
       </div>
 
       <h3 class="text-base sm:text-lg font-bold text-geo-text leading-snug">
@@ -433,7 +446,7 @@ function renderQuiz() {
       <div id="quiz-explanation" class="hidden pt-2 space-y-3">
         <p id="explanation-text" class="text-xs text-slate-200 leading-relaxed p-3 rounded-xl bg-geo-bg border border-slate-700"></p>
         <button onclick="nextQuestion()" class="w-full py-3 rounded-2xl bg-geo-amber hover:bg-amber-400 text-slate-950 font-bold text-sm transition active:scale-[0.98]">
-          ${quizState.questionIndex + 1 === topic.quiz.length ? 'Voir mon score →' : 'Question suivante →'}
+          ${quizState.questionIndex + 1 === quizState.questions.length ? 'Voir mon score →' : 'Question suivante →'}
         </button>
       </div>
     </div>
@@ -444,8 +457,7 @@ function answerQuestion(selectedIndex) {
   if (quizState.answered) return;
   quizState.answered = true;
 
-  const topic = SUJETS[currentTopicIndex];
-  const q = topic.quiz[quizState.questionIndex];
+  const q = quizState.questions[quizState.questionIndex];
   const isCorrect = selectedIndex === q.reponse;
 
   if (isCorrect) quizState.score++;
@@ -483,7 +495,7 @@ function startGeneralQuiz() {
 
   closeLibrary();
   generalQuizState = {
-    questions: selectRandomQuestions(SUJETS),
+    questions: selectRandomQuestions(SUJETS).map(question => shuffleQuestionOptions(question)),
     questionIndex: 0,
     score: 0,
     answered: false

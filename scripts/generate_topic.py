@@ -1,6 +1,7 @@
 import errno
 import json
 import os
+import random
 import socket
 import sys
 import time
@@ -85,6 +86,40 @@ def validate_topic(topic):
         raise ValueError(
             'Le sujet généré doit contenir un champ "titre" sous forme de '
             "chaîne non vide."
+        )
+
+
+def shuffle_quiz_options(topic):
+    """Mélange les réponses de chaque question du quiz.
+
+    Le modèle place presque toujours la bonne réponse au milieu
+    (index 1) : on redistribue les options au hasard avant
+    l'enregistrement, en recalculant l'index de la bonne réponse.
+    Les questions mal formées sont laissées telles quelles.
+    """
+    quiz = topic.get("quiz")
+    if not isinstance(quiz, list):
+        return
+    for question in quiz:
+        if not isinstance(question, dict):
+            continue
+        options = question.get("options")
+        reponse = question.get("reponse")
+        if (
+            not isinstance(options, list)
+            or len(options) < 2
+            or not isinstance(reponse, int)
+            or isinstance(reponse, bool)
+            or not 0 <= reponse < len(options)
+        ):
+            continue
+        indexed_options = list(enumerate(options))
+        random.shuffle(indexed_options)
+        question["options"] = [option for _, option in indexed_options]
+        question["reponse"] = next(
+            index
+            for index, (original_index, _) in enumerate(indexed_options)
+            if original_index == reponse
         )
 
 
@@ -292,6 +327,7 @@ raw_text = "".join(
 ).strip()
 new_topic = json.loads(raw_text)
 validate_topic(new_topic)
+shuffle_quiz_options(new_topic)
 
 # Sécurité : forcer le numéro du jour
 new_topic["jour"] = next_jour

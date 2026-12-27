@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises';
 import {
   calculateQuizXP,
   GENERAL_QUIZ_QUESTION_COUNT,
-  selectRandomQuestions
+  selectRandomQuestions,
+  shuffleQuestionOptions
 } from '../js/quiz.js';
 
 const topics = JSON.parse(await readFile(new URL('../sujets.json', import.meta.url), 'utf8'));
@@ -40,6 +41,43 @@ test('permet de retrouver une question lors d’un quiz ultérieur', () => {
   const selectedAgain = selectRandomQuestions(bank, () => 0);
 
   assert.deepEqual(selectedAgain, selectedFirstTime);
+});
+
+test('mélange les réponses pour que la bonne ne soit pas toujours au milieu', () => {
+  const question = {
+    question: 'Question ?',
+    options: ['Mauvaise A', 'Bonne réponse', 'Mauvaise B'],
+    reponse: 1,
+    explication: 'Explication.'
+  };
+  // Suites de tirages déterministes plaçant la bonne réponse
+  // successivement en première, deuxième puis troisième position.
+  const tirages = [[0, 0], [0.99, 0.99], [0.5, 0]];
+  const positions = tirages.map(valeurs => {
+    let index = 0;
+    const shuffled = shuffleQuestionOptions(question, () => valeurs[index++]);
+    assert.equal(shuffled.options[shuffled.reponse], 'Bonne réponse');
+    assert.deepEqual([...shuffled.options].sort(), [...question.options].sort());
+    return shuffled.reponse;
+  });
+
+  assert.deepEqual(positions, [0, 1, 2]);
+  // La question du catalogue n'est pas modifiée.
+  assert.deepEqual(question.options, ['Mauvaise A', 'Bonne réponse', 'Mauvaise B']);
+  assert.equal(question.reponse, 1);
+});
+
+test('le mélange conserve la bonne réponse de tout le catalogue', () => {
+  for (const topic of topics) {
+    for (const question of topic.quiz) {
+      const shuffled = shuffleQuestionOptions(question);
+      assert.equal(
+        shuffled.options[shuffled.reponse],
+        question.options[question.reponse]
+      );
+      assert.deepEqual([...shuffled.options].sort(), [...question.options].sort());
+    }
+  }
 });
 
 test('attribue 10 XP par bonne réponse et 15 XP de bonus parfait, sans bonus de lecture', () => {

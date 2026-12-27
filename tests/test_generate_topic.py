@@ -147,9 +147,26 @@ class GenerateTopicTests(unittest.TestCase):
             saved_topics = json.loads(topics_path.read_text(encoding="utf-8"))
             self.assertEqual(len(saved_topics), 2)
             self.assertEqual(saved_topics[0], existing_topics[0])
-            self.assertEqual(
-                saved_topics[1], {**generated_topic, "jour": 5}
-            )
+            # Les réponses du quiz sont mélangées avant l'enregistrement :
+            # tout le reste est inchangé, et l'index `reponse` pointe
+            # toujours sur la bonne réponse d'origine.
+            saved_topic = saved_topics[1]
+            saved_quiz = saved_topic.pop("quiz")
+            expected_topic = {**generated_topic, "jour": 5}
+            expected_quiz = expected_topic.pop("quiz")
+            self.assertEqual(saved_topic, expected_topic)
+            self.assertEqual(len(saved_quiz), len(expected_quiz))
+            for saved_question, expected_question in zip(
+                saved_quiz, expected_quiz
+            ):
+                self.assertEqual(
+                    sorted(saved_question["options"]),
+                    sorted(expected_question["options"]),
+                )
+                self.assertEqual(
+                    saved_question["options"][saved_question["reponse"]],
+                    expected_question["options"][expected_question["reponse"]],
+                )
 
     def test_rejects_missing_title_without_modifying_topics(self):
         existing_topics = [{"jour": 4, "titre": "Sujet déjà publié"}]
