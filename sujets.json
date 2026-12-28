@@ -982,5 +982,87 @@
         "explication": "L'orbite basse (Low Earth Orbit) est privilégiée car elle permet de réduire la latence des communications internet."
       }
     ]
+  },
+  {
+    "id": "le-corridor-de-suwalki-le-talon-d-achille-de-l-otan",
+    "jour": 13,
+    "categorie": "Sécurité",
+    "tempsLecture": "2 min",
+    "localisation": "Frontière entre la Pologne, la Lituanie, la Biélorussie et l'enclave de Kaliningrad",
+    "map": {
+      "lat": 54.25,
+      "lng": 22.83,
+      "zoom": 7,
+      "label": "Corridor de Suwałki"
+    },
+    "titre": "Le Corridor de Suwałki : le point le plus dangereux d'Europe",
+    "resume": "Cette étroite bande de terre frontalière est considérée comme le talon d'Achille de l'OTAN en cas de conflit avec la Russie.",
+    "contexte": {
+      "chiffre": "65 km",
+      "legende": "La distance terrestre reliant la Pologne à la Lituanie, séparant la Biélorussie de l'enclave russe de Kaliningrad.",
+      "details": "Le corridor de Suwałki est une zone stratégique cruciale car il constitue la seule liaison terrestre entre les pays baltes et le reste de l'Alliance atlantique. En cas de fermeture de ce passage par des forces hostiles, l'Estonie, la Lettonie et la Lituanie se retrouveraient totalement isolées par voie terrestre."
+    },
+    "acteurs": [
+      {
+        "nom": "L'OTAN",
+        "role": "Cherche à sécuriser et renforcer cette zone vulnérable pour garantir le flanc oriental de l'Europe."
+      },
+      {
+        "nom": "La Russie",
+        "role": "Possède dans l'enclave voisine de Kaliningrad une forte présence militaire, faisant de ce couloir un potentiel objectif tactique."
+      },
+      {
+        "nom": "La Biélorussie",
+        "role": "Allié proche de Moscou, son territoire borde directement le flanc sud-est du corridor, augmentant la menace d'encerclement."
+      }
+    ],
+    "enjeuDemain": {
+      "titre": "La sanctuarisation du flanc oriental",
+      "texte": "La militarisation croissante de la région et les tensions persistantes font de Suwałki un test ultime pour la crédibilité de la défense collective de l'OTAN et la prévention d'une escalade majeure."
+    },
+    "pourAllerPlusLoin": [
+      {
+        "type": "Vidéo",
+        "titre": "Le corridor de Suwałki pourquoi c'est le lieu le plus tendu d'Europe",
+        "url": "https://www.youtube.com/results?search_query=corridor+de+suwalki+geopolitique"
+      },
+      {
+        "type": "Article",
+        "titre": "Brèche de Suwałki sur Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Br%C3%A8che_de_Suwa%C5%82ki"
+      }
+    ],
+    "quiz": [
+      {
+        "question": "Quels pays le corridor de Suwałki relie-t-il directement ?",
+        "options": [
+          "L'Estonie et la Lettonie",
+          "L'Allemagne et la Pologne",
+          "La Pologne et la Lituanie"
+        ],
+        "reponse": 2,
+        "explication": "Il s'agit de la seule frontière terrestre reliant la Pologne aux pays baltes, ici la Lituanie."
+      },
+      {
+        "question": "Quelle enclave russe est adjacente à ce corridor ?",
+        "options": [
+          "Kaliningrad",
+          "Vladivostok",
+          "Saint-Pétersbourg"
+        ],
+        "reponse": 0,
+        "explication": "Kaliningrad est une enclave russe située sur la mer Baltique, bordant la Pologne et la Lituanie."
+      },
+      {
+        "question": "Pourquoi cette zone est-elle qualifiée de talon d'Achille de l'OTAN ?",
+        "options": [
+          "C'est une zone de marécages impénétrables",
+          "Elle est très difficile à défendre et isole les pays baltes en cas de coupure",
+          "Elle abrite le principal stock d'armes nucléaires"
+        ],
+        "reponse": 1,
+        "explication": "Sa faible largeur et sa position géographique en font une brèche facile à bloquer pour couper les pays baltes du reste de l'Alliance."
+      }
+    ]
   }
 ]
