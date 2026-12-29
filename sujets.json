@@ -1064,5 +1064,87 @@
         "explication": "Sa faible largeur et sa position géographique en font une brèche facile à bloquer pour couper les pays baltes du reste de l'Alliance."
       }
     ]
+  },
+  {
+    "id": "le-corridor-de-lobito-la-nouvelle-bataille-du-cuivre-africain",
+    "jour": 14,
+    "categorie": "Ressources",
+    "tempsLecture": "2 min",
+    "localisation": "Angola, Zambie, République Démocratique du Congo",
+    "map": {
+      "lat": -12.3513,
+      "lng": 18.5996,
+      "zoom": 5,
+      "label": "Corridor de Lobito"
+    },
+    "titre": "Le Corridor de Lobito : la nouvelle artère pour le cuivre africain",
+    "resume": "États-Unis et Europe financent un chemin de fer stratégique pour acheminer les minerais critiques africains directement vers l'Atlantique.",
+    "contexte": {
+      "chiffre": "3 milliards",
+      "legende": "De dollars investis par les Occidentaux pour moderniser cette ligne ferroviaire.",
+      "details": "Le Corridor de Lobito relie les mines de cuivre et de cobalt de la Zambie et de la RDC au port angolais de Lobito sur l'océan Atlantique. Ce projet ferroviaire est conçu pour court-circuiter les routes traditionnelles qui traversent le continent vers l'est, souvent sous influence chinoise."
+    },
+    "acteurs": [
+      {
+        "nom": "États-Unis et Union Européenne",
+        "role": "Financent massivement le projet pour sécuriser leur approvisionnement en métaux de la transition énergétique sans dépendre de Pékin."
+      },
+      {
+        "nom": "Chine",
+        "role": "Acteur dominant actuel des mines et des infrastructures en Afrique centrale, qui voit d'un mauvais œil cette incursion occidentale."
+      },
+      {
+        "nom": "Angola, Zambie et RDC",
+        "role": "États hôtes qui cherchent à diversifier leurs partenariats économiques et à valoriser leurs exportations de matières premières."
+      }
+    ],
+    "enjeuDemain": {
+      "titre": "L'indépendance minière face aux Nouvelles Routes de la Sais",
+      "texte": "Le succès de ce corridor déterminera si les Occidentaux peuvent rivaliser avec l'influence hégémonique de la Chine sur les chaînes d'approvisionnement des technologies vertes."
+    },
+    "pourAllerPlusLoin": [
+      {
+        "type": "Vidéo",
+        "titre": "Le Corridor de Lobito geopolitique",
+        "url": "https://www.youtube.com/results?search_query=Corridor+de+Lobito+geopolitique"
+      },
+      {
+        "type": "Article",
+        "titre": "Corridor de Lobito sur Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Corridor_de_Lobito"
+      }
+    ],
+    "quiz": [
+      {
+        "question": "Quel est l'océan d'arrivée du Corridor de Lobito ?",
+        "options": [
+          "L'océan Arctique",
+          "L'océan Atlantique",
+          "L'océan Indien"
+        ],
+        "reponse": 1,
+        "explication": "Le train traverse l'Angola pour déboucher sur le port de Lobito, situé sur la côte atlantique."
+      },
+      {
+        "question": "Quels minerais critiques sont particulièrement visés par ce projet ?",
+        "options": [
+          "L'or et le diamant",
+          "L'uranium et le fer",
+          "Le cuivre et le cobalt"
+        ],
+        "reponse": 2,
+        "explication": "Le cuivre et le cobalt sont essentiels à la fabrication des batteries électriques et des réseaux de transport d'énergie."
+      },
+      {
+        "question": "Quel pays occidental finance principalement ce projet avec l'UE ?",
+        "options": [
+          "Les États-Unis",
+          "Le Japon",
+          "Le Canada"
+        ],
+        "reponse": 0,
+        "explication": "Les États-Unis investissent massivement dans ce projet à travers le Partenariat pour les infrastructures mondiales et l'investissement."
+      }
+    ]
   }
 ]
