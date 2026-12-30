@@ -1146,5 +1146,87 @@
         "explication": "Les États-Unis investissent massivement dans ce projet à travers le Partenariat pour les infrastructures mondiales et l'investissement."
       }
     ]
+  },
+  {
+    "id": "le-corridor-de-zangezour",
+    "jour": 15,
+    "categorie": "Sécurité",
+    "tempsLecture": "2 min",
+    "localisation": "Syunik, Arménie",
+    "map": {
+      "lat": 39.3456,
+      "lng": 46.2345,
+      "zoom": 7,
+      "label": "Corridor de Zangezour"
+    },
+    "titre": "Le Corridor de Zangezour : la poudrière du Caucase",
+    "resume": "Un projet de liaison terrestre stratégique entre l'Azerbaïdjan et son exclave du Nakhitchevan qui ravive les tensions géopolitiques régionales.",
+    "contexte": {
+      "chiffre": "40 km",
+      "legende": "La distance qui sépare l'Azerbaïdjan de son exclave à travers le territoire arménien.",
+      "details": "Le corridor de Zangezour est au cœur des négociations post-guerre entre l'Arménie et l'Azerbaïdjan. Contrôlé par l'Arménie, ce territoire stratégique est âprement convoité par Bakou pour relier directement son territoire au Nakhitchevan et, par extension, à la Turquie alliée, tout en isolant potentiellement l'Arménie de sa frontière iranienne."
+    },
+    "acteurs": [
+      {
+        "nom": "Azerbaïdjan",
+        "role": "Exige l'ouverture inconditionnelle du corridor, quitte à employer la force militaire pour sécuriser sa liaison transcaspienne."
+      },
+      {
+        "nom": "Arménie",
+        "role": "Défend sa souveraineté territoriale et refuse de céder le contrôle total de cette route stratégique à des forces étrangères."
+      },
+      {
+        "nom": "Iran",
+        "role": "S'oppose fermement à ce projet qui pourrait couper sa frontière directe avec l'Arménie et modifier l'équilibre géopolitique à ses portes."
+      }
+    ],
+    "enjeuDemain": {
+      "titre": "L'axe commercial Est-Ouest et l'influence régionale",
+      "texte": "Au-delà du simple tracé routier, ce corridor redessine les routes commerciales contournant la Russie et teste l'influence respective de la Turquie, de l'Iran et des puissances occidentales dans le Caucase du Sud."
+    },
+    "pourAllerPlusLoin": [
+      {
+        "type": "Vidéo",
+        "titre": "Le corridor de Zangezour enjeux géopolitiques",
+        "url": "https://www.youtube.com/results?search_query=corridor+de+zangezour+geopolitique"
+      },
+      {
+        "type": "Article",
+        "titre": "Relations Arménie-Azerbaïdjan",
+        "url": "https://fr.wikipedia.org/wiki/Relations_entre_l%27Arm%C3%A9nie_et_l%27Azerba%C3%efdjan"
+      }
+    ],
+    "quiz": [
+      {
+        "question": "Quelle région l'Azerbaïdjan souhaite-t-il relier via ce corridor ?",
+        "options": [
+          "La Mer Caspienne",
+          "Le Haut-Karabagh",
+          "Le Nakhitchevan"
+        ],
+        "reponse": 2,
+        "explication": "L'Azerbaïdjan veut une liaison terrestre directe avec son exclave du Nakhitchevan."
+      },
+      {
+        "question": "Quelle puissance régionale voisine s'oppose fortement au projet ?",
+        "options": [
+          "L'Iran",
+          "La Chine",
+          "L'Inde"
+        ],
+        "reponse": 0,
+        "explication": "L'Iran craint de perdre sa frontière directe avec l'Arménie si le corridor est établi."
+      },
+      {
+        "question": "Dans quelle province arménienne se situe ce tracé ?",
+        "options": [
+          "Le Tavush",
+          "Le Syunik",
+          "Le Gegharkunik"
+        ],
+        "reponse": 1,
+        "explication": "Le corridor traverse la province arménienne du Syunik."
+      }
+    ]
   }
 ]
