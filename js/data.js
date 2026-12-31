@@ -1,6 +1,4 @@
 export const STORAGE_KEYS = {
-  STREAK: 'geoflash_streak',
-  LAST_DATE: 'geoflash_last_completed_date',
   COMPLETED_TOPICS: 'geoflash_completed_topics',
   XP: 'geoflash_xp',
   XP_SPENT: 'geoflash_xp_spent',

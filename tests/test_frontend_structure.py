@@ -66,6 +66,20 @@ class FrontendStructureTests(unittest.TestCase):
         )
         self.assertIn("5 questions mélangées", library_markup)
 
+    def test_daily_streak_counter_is_removed(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("streak-count", html)
+        self.assertNotIn("profile-streak", html)
+        self.assertNotIn("Jours de série", html)
+        # Le compteur XP de l'en-tête, lui, reste.
+        self.assertIn('id="xp-count"', html)
+        self.assertIn('id="profile-completed"', html)
+
+        for module in ("app.js", "data.js", "firebase.js", "storage.js"):
+            source = (ROOT / "js" / module).read_text(encoding="utf-8")
+            self.assertNotIn("streak", source.lower(), module)
+            self.assertNotIn("série", source.lower(), module)
+
     def test_shop_items_have_unique_monument_emblems_precached_for_offline_use(self):
         data_module = (ROOT / "js" / "data.js").read_text(encoding="utf-8")
         items = re.findall(

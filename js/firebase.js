@@ -63,8 +63,6 @@ window.syncProgressToCloud = async function () {
       xp: parseInt(localStorage.getItem('geoflash_xp') || '0', 10),
       xpSpent: parseInt(localStorage.getItem('geoflash_xp_spent') || '0', 10),
       ownedItems: JSON.parse(localStorage.getItem('geoflash_owned_items') || '[]'),
-      streak: parseInt(localStorage.getItem('geoflash_streak') || '0', 10),
-      lastDate: localStorage.getItem('geoflash_last_completed_date') || null,
       completedTopics: JSON.parse(localStorage.getItem('geoflash_completed_topics') || '[]'),
       updatedAt: new Date().toISOString()
     }, { merge: true });
@@ -82,8 +80,6 @@ async function mergeCloudProgress(user) {
     const localXP = parseInt(localStorage.getItem('geoflash_xp') || '0', 10);
     const localXPSpent = parseInt(localStorage.getItem('geoflash_xp_spent') || '0', 10);
     const localOwned = JSON.parse(localStorage.getItem('geoflash_owned_items') || '[]');
-    const localStreak = parseInt(localStorage.getItem('geoflash_streak') || '0', 10);
-    const localLastDate = localStorage.getItem('geoflash_last_completed_date') || null;
     const localCompleted = JSON.parse(localStorage.getItem('geoflash_completed_topics') || '[]');
 
     if (snap.exists()) {
@@ -91,19 +87,14 @@ async function mergeCloudProgress(user) {
       const mergedXP = Math.max(localXP, cloud.xp || 0);
       const mergedXPSpent = Math.max(localXPSpent, cloud.xpSpent || 0);
       const mergedOwned = Array.from(new Set([...(cloud.ownedItems || []), ...localOwned]));
-      const mergedStreak = Math.max(localStreak, cloud.streak || 0);
-      const mergedLastDate = [localLastDate, cloud.lastDate].filter(Boolean).sort().pop() || null;
       const mergedCompleted = Array.from(new Set([...(cloud.completedTopics || []), ...localCompleted]));
 
       localStorage.setItem('geoflash_xp', String(mergedXP));
       localStorage.setItem('geoflash_xp_spent', String(mergedXPSpent));
       localStorage.setItem('geoflash_owned_items', JSON.stringify(mergedOwned));
-      localStorage.setItem('geoflash_streak', String(mergedStreak));
-      if (mergedLastDate) localStorage.setItem('geoflash_last_completed_date', mergedLastDate);
       localStorage.setItem('geoflash_completed_topics', JSON.stringify(mergedCompleted));
 
       if (typeof window.updateXPUI === 'function') window.updateXPUI();
-      if (typeof window.updateStreakUI === 'function') window.updateStreakUI();
     }
 
     await window.syncProgressToCloud();

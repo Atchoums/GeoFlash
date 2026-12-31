@@ -14,8 +14,7 @@ import {
   getOwnedItems,
   getXP,
   getXPSpent,
-  markTopicCompleted,
-  updateStreakUI
+  markTopicCompleted
 } from './storage.js';
 
 let SUJETS = [];
@@ -73,11 +72,6 @@ function updateXPUI() {
     }
   }
 }
-
-// Met à jour l'affichage de la série quotidienne (streak)
-
-
-// Marque une capsule comme terminée et met à jour la série quotidienne
 
 
 // Sélectionne le premier sujet non lu ou le sujet du jour
@@ -393,9 +387,6 @@ function renderQuiz() {
           </p>
         </div>
 
-        <div class="p-3.5 rounded-2xl bg-geo-bg border border-slate-800 text-xs text-geo-muted">
-          🔥 Ta série quotidienne est à jour dans cet appareil.
-        </div>
         ${topic.pourAllerPlusLoin && topic.pourAllerPlusLoin.length > 0 ? `
           <div class="text-left space-y-2 pt-1">
             <p class="text-[11px] font-bold uppercase tracking-wider text-geo-blue px-1">Pour aller plus loin</p>
@@ -739,7 +730,6 @@ function switchProfileTab(tab) {
 function openProfile(defaultTab = 'grade') {
   const xp = getXP();
   const grade = getGradeInfo(xp);
-  const streak = parseInt(localStorage.getItem(STORAGE_KEYS.STREAK) || '0', 10);
   const completedCount = getCompletedTopics().length;
   const owned = getOwnedItems();
 
@@ -753,7 +743,6 @@ function openProfile(defaultTab = 'grade') {
     ? `${xp} / ${grade.next.min} XP — Prochain grade : <strong class="text-slate-200">${grade.next.nom}</strong>`
     : `${xp} XP — Grade maximal atteint !`;
 
-  document.getElementById('profile-streak').textContent = streak;
   document.getElementById('profile-completed').textContent = completedCount;
 
   document.getElementById('profile-grades-list').innerHTML = GRADES.map((g, i) => {
@@ -924,7 +913,6 @@ Object.assign(window, {
   showToast,
   switchProfileTab,
   toggleHeroMapInteraction,
-  updateStreakUI,
   updateXPUI
 });
 
@@ -934,7 +922,6 @@ if ('serviceWorker' in navigator) {
   });
 }
 window.addEventListener('DOMContentLoaded', async () => {
-  updateStreakUI();
   updateXPUI();
   await loadTopics();
   if (SUJETS.length > 0) {
