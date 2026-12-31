@@ -192,6 +192,59 @@ class GenerateTopicTests(unittest.TestCase):
                 existing_topics,
             )
 
+    def test_duplicate_topic_is_rejected_and_regenerated(self):
+        # Cas réel : le Jour 16 reprenait le Jour 13, titre identique,
+        # alors que la liste des titres existants est dans le prompt.
+        existing_topics = [
+            {
+                "jour": 13,
+                "id": "le-corridor-de-suwalki-le-talon-d-achille-de-l-otan",
+                "titre": "Le Corridor de Suwałki : le point le plus dangereux d'Europe",
+                "map": {"label": "Corridor de Suwałki"},
+            }
+        ]
+        duplicate_topic = {
+            "jour": 16,
+            "id": "le-corridor-de-suwalki-le-point-le-plus-dangereux-deurope",
+            "titre": "Le Corridor de Suwałki : le point le plus dangereux d'Europe",
+            "map": {"label": "Corridor de Suwałki"},
+        }
+        fresh_topic = {
+            "jour": 999,
+            "id": "detroit-du-bosphore",
+            "titre": "Le détroit du Bosphore : la porte entre deux mers",
+            "map": {"label": "Bosphore"},
+        }
+        with self.run_generator(
+            [self.make_response(duplicate_topic), self.make_response(fresh_topic)],
+            existing_topics,
+        ) as (error, urlopen, _, topics_path, _):
+            self.assertIsNone(error)
+            self.assertEqual(urlopen.call_count, 2)
+            saved_topics = json.loads(topics_path.read_text(encoding="utf-8"))
+            self.assertEqual(len(saved_topics), 2)
+            self.assertEqual(saved_topics[1]["titre"], fresh_topic["titre"])
+            self.assertEqual(saved_topics[1]["jour"], 14)
+
+    def test_only_duplicates_after_three_attempts_adds_nothing(self):
+        existing_topics = [
+            {"jour": 13, "titre": "Le Corridor de Suwałki : le point le plus dangereux d'Europe"}
+        ]
+        duplicate_topic = {
+            "jour": 16,
+            "titre": "le corridor de suwalki : un autre angle",
+        }
+        with self.run_generator(
+            [self.make_response(duplicate_topic)] * 3,
+            existing_topics,
+        ) as (error, urlopen, _, topics_path, _):
+            self.assertIsInstance(error, RuntimeError)
+            self.assertEqual(urlopen.call_count, 3)
+            self.assertEqual(
+                json.loads(topics_path.read_text(encoding="utf-8")),
+                existing_topics,
+            )
+
     def test_retries_429_and_server_error_with_ten_minute_delays(self):
         generated_topic = {"jour": 999, "titre": "Nouveau sujet"}
         outcomes = [

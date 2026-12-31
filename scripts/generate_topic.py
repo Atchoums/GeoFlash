@@ -5,6 +5,7 @@ import random
 import socket
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 
@@ -89,6 +90,61 @@ def validate_topic(topic):
         )
 
 
+def normalize_text(value):
+    """Minuscules, sans accents ni ponctuation, pour comparer les sujets."""
+    if not isinstance(value, str):
+        return ""
+    # ł, ø, æ… ne se décomposent pas en lettre + accent : on les
+    # remplace d'abord, sinon « Suwałki » et « Suwalki » différeraient.
+    folded = value.lower().translate(
+        str.maketrans(
+            {"ł": "l", "đ": "d", "ø": "o", "æ": "ae", "œ": "oe", "ß": "ss"}
+        )
+    )
+    decomposed = unicodedata.normalize("NFKD", folded)
+    without_accents = "".join(
+        char for char in decomposed if not unicodedata.combining(char)
+    )
+    alphanumeric = "".join(
+        char if char.isalnum() else " " for char in without_accents
+    )
+    return " ".join(alphanumeric.split())
+
+
+def is_duplicate_topic(topic, existing_topics):
+    """Vrai si le sujet reprend un thème déjà publié.
+
+    Le modèle reçoit la liste des titres existants, mais il lui arrive
+    de l'ignorer (le Jour 16 reprenait le Jour 13, titre identique) :
+    on compare donc aussi de notre côté le titre complet, le thème
+    avant les deux-points, l'identifiant et le lieu affiché sur la
+    carte, sans tenir compte des accents ni de la casse.
+    """
+    title = normalize_text(topic.get("titre"))
+    theme = normalize_text(str(topic.get("titre", "")).split(":")[0])
+    topic_id = normalize_text(topic.get("id"))
+    map_label = normalize_text((topic.get("map") or {}).get("label"))
+
+    for existing in existing_topics:
+        existing_title = normalize_text(existing.get("titre"))
+        existing_theme = normalize_text(
+            str(existing.get("titre", "")).split(":")[0]
+        )
+        existing_id = normalize_text(existing.get("id"))
+        existing_label = normalize_text(
+            (existing.get("map") or {}).get("label")
+        )
+        if title and title == existing_title:
+            return True
+        if theme and theme == existing_theme:
+            return True
+        if topic_id and topic_id == existing_id:
+            return True
+        if map_label and map_label == existing_label:
+            return True
+    return False
+
+
 def shuffle_quiz_options(topic):
     """Mélange les réponses de chaque question du quiz.
 
@@ -134,8 +190,9 @@ titres_existants = [s.get("titre", "") for s in sujets]
 prompt = f"""
 Tu es un expert en géopolitique qui crée des capsules quotidiennes courtes et captivantes en français pour l'application GéoFlash.
 Génère UN NOUVEAU sujet géopolitique inédit (différent de cette liste : {json.dumps(titres_existants, ensure_ascii=False)}).
+Ne reprends aucun lieu ni thème principal déjà présent dans cette liste, même sous un autre angle ou avec un titre reformulé.
 
-Exemples de thèmes intéressants : câbles sous-marins, canal de Panama, canal de Suez, triangle du lithium, mer de Chine méridionale, espace et satellites Starlink, terres rares en Afrique, détroit d'Ormuz, etc.
+Exemples de thèmes intéressants, s'ils ne sont pas déjà dans la liste : détroit du Bosphore, Bab el-Mandeb et la mer Rouge, détroit de Gibraltar, canal de Kiel, îles Malouines, Cachemire, détroit de Torrès, barrage du Mékong, etc.
 
 Réponds UNIQUEMENT avec un objet JSON valide (sans texte autour, sans balises markdown ```json) respectant exactement cette structure :
 {{
@@ -306,27 +363,55 @@ payload = {
     }
 }
 
-req = urllib.request.Request(
-    url,
-    data=json.dumps(payload).encode("utf-8"),
-    headers={
-        "Content-Type": "application/json",
-        "x-goog-api-key": API_KEY
-    },
-    method="POST"
-)
+# Le modèle peut ignorer la liste des sujets existants et proposer un
+# doublon : on vérifie chaque proposition et on redemande un autre
+# sujet, jusqu'à 3 essais, plutôt que de publier un thème déjà vu.
+new_topic = None
+for generation_attempt in range(1, MAX_ATTEMPTS + 1):
+    payload["input"] = prompt
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": API_KEY
+        },
+        method="POST"
+    )
 
-data = request_gemini(req)
+    data = request_gemini(req)
 
-raw_text = "".join(
-    content["text"]
-    for step in data["steps"]
-    if step.get("type") == "model_output"
-    for content in step.get("content", [])
-    if content.get("type") == "text"
-).strip()
-new_topic = json.loads(raw_text)
-validate_topic(new_topic)
+    raw_text = "".join(
+        content["text"]
+        for step in data["steps"]
+        if step.get("type") == "model_output"
+        for content in step.get("content", [])
+        if content.get("type") == "text"
+    ).strip()
+    candidate = json.loads(raw_text)
+    validate_topic(candidate)
+
+    if not is_duplicate_topic(candidate, sujets):
+        new_topic = candidate
+        break
+
+    print(
+        f"Sujet en doublon rejeté (essai {generation_attempt}/"
+        f"{MAX_ATTEMPTS}) : {candidate['titre']}",
+        file=sys.stderr,
+    )
+    prompt += (
+        "\nATTENTION : le sujet "
+        f"« {candidate['titre']} » est déjà publié. Choisis un lieu et "
+        "un thème complètement différents de tous ceux déjà listés."
+    )
+
+if new_topic is None:
+    raise RuntimeError(
+        "Le modèle n'a proposé que des sujets déjà publiés après "
+        f"{MAX_ATTEMPTS} essais ; aucun sujet ajouté."
+    )
+
 shuffle_quiz_options(new_topic)
 
 # Sécurité : forcer le numéro du jour
