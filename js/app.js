@@ -647,6 +647,7 @@ function openLibrary() {
   const completed = getCompletedTopics();
   const list = document.getElementById('library-list');
 
+  // Sujets du plus récent au plus ancien, sans changer leurs index d'origine
   list.innerHTML = `
     <button onclick="startGeneralQuiz()" class="w-full text-left p-4 rounded-2xl border border-geo-blue/40 bg-gradient-to-r from-geo-blue/10 to-geo-card transition flex items-center justify-between gap-3 hover:border-geo-blue/70">
       <div class="flex items-center gap-3">
@@ -658,7 +659,7 @@ function openLibrary() {
       </div>
       <span class="shrink-0 px-2.5 py-1 rounded-full bg-geo-blue/15 text-geo-blue text-[10px] font-bold">Jouer →</span>
     </button>
-    ${SUJETS.map((s, idx) => {
+    ${SUJETS.map((s, idx) => ({ s, idx })).reverse().map(({ s, idx }) => {
       const isDone = completed.includes(s.id);
       const isCurrent = idx === currentTopicIndex;
       return `

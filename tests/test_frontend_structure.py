@@ -66,6 +66,22 @@ class FrontendStructureTests(unittest.TestCase):
         )
         self.assertIn("5 questions mélangées", library_markup)
 
+    def test_topic_library_lists_newest_topics_first(self):
+        app = (ROOT / "js" / "app.js").read_text(encoding="utf-8")
+        library_renderer = re.search(
+            r"function openLibrary\(\) \{(.*?)\n\}", app, re.S
+        )
+
+        self.assertIsNotNone(library_renderer)
+        library_markup = library_renderer.group(1)
+        # L'ordre d'affichage est inversé, mais chaque sujet garde son
+        # index d'origine pour ouvrir la bonne capsule au clic.
+        self.assertIn(
+            "SUJETS.map((s, idx) => ({ s, idx })).reverse()",
+            library_markup,
+        )
+        self.assertIn("selectTopicFromLibrary(${idx})", library_markup)
+
     def test_daily_streak_counter_is_removed(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("streak-count", html)
