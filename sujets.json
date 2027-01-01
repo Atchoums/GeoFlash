@@ -1228,5 +1228,87 @@
         "explication": "Le corridor traverse la province arménienne du Syunik."
       }
     ]
+  },
+  {
+    "id": "detroit-de-bosphore-le-verrou-de-la-mer-noire",
+    "jour": 16,
+    "categorie": "Sécurité",
+    "tempsLecture": "2 min",
+    "localisation": "Istanbul, Turquie",
+    "map": {
+      "lat": 41.0082,
+      "lng": 28.9784,
+      "zoom": 6,
+      "label": "Détroit du Bosphore"
+    },
+    "titre": "Détroit du Bosphore : le verrou géopolitique de la mer Noire",
+    "resume": "Point de passage névralgique entre l'Europe et l'Asie, le Bosphore permet à la Turquie de contrôler l'accès vital entre la mer Noire et la Méditerranée.",
+    "contexte": {
+      "chiffre": "3 millions",
+      "legende": "De barils de pétrole transitent chaque mois par le Bosphore.",
+      "details": "Régis par la Convention de Montreux de 1936, les détroits turcs accordent à Ankara le contrôle du trafic maritime international. En temps de guerre ou de crise, la Turquie peut restreindre le passage des navires de guerre, ce qui en fait un levier diplomatique et militaire exceptionnel au carrefour de l'OTAN et de la Russie."
+    },
+    "acteurs": [
+      {
+        "nom": "Turquie",
+        "role": "Gardienne des détroits, elle utilise sa position pour jouer les médiateurs et affirmer sa puissance régionale."
+      },
+      {
+        "nom": "Russie",
+        "role": "Dépendante de ce passage pour acheminer ses hydrocarbures et projeter sa puissance navale depuis la mer Noire."
+      },
+      {
+        "nom": "Pays riverains de la mer Noire",
+        "role": "Ukraine, Roumanie et Bulgarie subissent les restrictions de navigation et la tension géopolitique accrue."
+      }
+    ],
+    "enjeuDemain": {
+      "titre": "La sécurité maritime et la militarisation de la mer Noire",
+      "texte": "Avec les conflits récents en Europe de l'Est, le respect de la Convention de Montreux est mis à rude épreuve. L'équilibre fragile entre la liberté de commerce et la sécurité militaire continuera de faire du Bosphore l'un des points les plus surveillés au monde."
+    },
+    "pourAllerPlusLoin": [
+      {
+        "type": "Vidéo",
+        "titre": "Le Bosphore et la géopolitique de la Turquie",
+        "url": "https://www.youtube.com/results?search_query=bosphore+geopolitique+turquie"
+      },
+      {
+        "type": "Article",
+        "titre": "Convention de Montreux concernant le régime des detroits",
+        "url": "https://fr.wikipedia.org/wiki/Convention_de_Montreux"
+      }
+    ],
+    "quiz": [
+      {
+        "question": "Quel traité international régit actuellement le passage des détroits du Bosphore et des Dardanelles ?",
+        "options": [
+          "La Convention de Montreux",
+          "Le Traité de Paris",
+          "Le Traité de Lausanne"
+        ],
+        "reponse": 0,
+        "explication": "Signée en 1936, la Convention de Montreux confère à la Turquie le contrôle des détroits et réglemente le trafic maritime."
+      },
+      {
+        "question": "Quelles deux mers le détroit du Bosphore relie-t-il ?",
+        "options": [
+          "La mer Caspienne et la mer Noire",
+          "La mer Noire et la mer de Marmara",
+          "La mer Méditerranée et la mer Rouge"
+        ],
+        "reponse": 1,
+        "explication": "Le Bosphore relie la mer Noire à la mer de Marmara, formant ainsi une liaison unique vers la mer Méditerranée."
+      },
+      {
+        "question": "Quel pays possède la souveraineté sur le détroit du Bosphore ?",
+        "options": [
+          "La Russie",
+          "La Grèce",
+          "La Turquie"
+        ],
+        "reponse": 2,
+        "explication": "Situé entièrement sur le territoire turc, le Bosphore est sous administration directe d'Ankara."
+      }
+    ]
   }
 ]
