@@ -110,6 +110,14 @@ class FrontendStructureTests(unittest.TestCase):
         # Un achat met l'en-tête à jour immédiatement.
         self.assertIn("updateXPUI();\n  openShop();", app)
 
+    def test_service_worker_precache_bypasses_http_cache(self):
+        sw = (ROOT / "sw.js").read_text(encoding="utf-8")
+        # Le pré-cache doit contourner le cache HTTP, sinon le
+        # nouveau cache se remplit d'anciens fichiers et l'ancienne
+        # version reste affichée malgré la montée de version.
+        self.assertIn("cache: 'reload'", sw)
+        self.assertIn("self.skipWaiting()", sw)
+
     def test_shop_items_have_unique_monument_emblems_precached_for_offline_use(self):
         data_module = (ROOT / "js" / "data.js").read_text(encoding="utf-8")
         items = re.findall(

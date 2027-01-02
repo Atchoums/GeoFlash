@@ -1,4 +1,4 @@
-const CACHE = 'geoscroll-v12';
+const CACHE = 'geoscroll-v13';
 const FILES = [
   './',
   './index.html',
@@ -26,7 +26,17 @@ const FILES = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
+  // Contourner le cache HTTP du navigateur : sans cela, le nouveau
+  // cache peut être rempli avec les anciens fichiers et l'ancienne
+  // version continue à s'afficher malgré le changement de version.
+  event.waitUntil(
+    caches.open(CACHE)
+      .then((cache) => Promise.all(FILES.map((file) =>
+        fetch(new Request(file, { cache: 'reload' }))
+          .then((response) => cache.put(file, response))
+      )))
+      .then(() => self.skipWaiting())
+  );
 });
 
 
