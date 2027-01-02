@@ -96,6 +96,20 @@ class FrontendStructureTests(unittest.TestCase):
             self.assertNotIn("streak", source.lower(), module)
             self.assertNotIn("série", source.lower(), module)
 
+    def test_header_shows_available_xp_like_the_shop(self):
+        app = (ROOT / "js" / "app.js").read_text(encoding="utf-8")
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+
+        # L'en-tête de la page d'accueil affiche l'XP restant
+        # (disponible après achats), comme le solde de la boutique,
+        # et non l'XP total gagné.
+        self.assertIn("el.textContent = getAvailableXP();", app)
+        self.assertIn('title="XP disponible"', index)
+        # Le grade reste calculé sur l'XP total.
+        self.assertIn("const grade = getGradeInfo(xp);", app)
+        # Un achat met l'en-tête à jour immédiatement.
+        self.assertIn("updateXPUI();\n  openShop();", app)
+
     def test_shop_items_have_unique_monument_emblems_precached_for_offline_use(self):
         data_module = (ROOT / "js" / "data.js").read_text(encoding="utf-8")
         items = re.findall(

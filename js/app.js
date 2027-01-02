@@ -59,8 +59,11 @@ async function loadTopics() {
 
 function updateXPUI() {
   const xp = getXP();
+  // L'en-tête affiche l'XP disponible (restant après achats),
+  // comme le solde de la boutique ; le grade reste calculé
+  // sur l'XP total gagné.
   const el = document.getElementById('xp-count');
-  if (el) el.textContent = xp;
+  if (el) el.textContent = getAvailableXP();
 
   const gradeBadge = document.getElementById('header-grade-badge');
   const profileBtn = document.getElementById('open-profile-btn');
@@ -880,6 +883,7 @@ function buyShopItem(itemId) {
 
   if (typeof window.syncProgressToCloud === 'function') window.syncProgressToCloud();
   showToast(`🏛️ ${item.nom} ajouté à ta collection !`);
+  updateXPUI();
   openShop();
 }
 

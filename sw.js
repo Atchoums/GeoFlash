@@ -1,4 +1,4 @@
-const CACHE = 'geoscroll-v11';
+const CACHE = 'geoscroll-v12';
 const FILES = [
   './',
   './index.html',
