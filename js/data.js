@@ -2,7 +2,8 @@ export const STORAGE_KEYS = {
   COMPLETED_TOPICS: 'geoflash_completed_topics',
   XP: 'geoflash_xp',
   XP_SPENT: 'geoflash_xp_spent',
-  OWNED_ITEMS: 'geoflash_owned_items'
+  OWNED_ITEMS: 'geoflash_owned_items',
+  LAST_READ_TOPIC: 'geoflash_last_read_topic'
 };
 
 export const SHOP_ITEMS = [

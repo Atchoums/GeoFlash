@@ -10,6 +10,7 @@ import {
   addXP,
   getAvailableXP,
   getCompletedTopics,
+  getLastReadTopicId,
   getGradeInfo,
   getOwnedItems,
   getXP,
@@ -77,12 +78,16 @@ function updateXPUI() {
 }
 
 
-// Sélectionne le premier sujet non lu ou le sujet du jour
+// Affiche par défaut le dernier sujet lu. À défaut (aucun sujet
+// encore suivi), on retombe sur le dernier sujet terminé de la
+// liste. Un nouveau joueur, qui n'a encore rien lu, commence au
+// Jour 1 plutôt que de tomber sur le sujet le plus récent.
 function selectInitialTopic() {
   if (SUJETS.length === 0) return;
   const completed = getCompletedTopics();
-  const firstUnread = SUJETS.findIndex(s => !completed.includes(s.id));
-  currentTopicIndex = firstUnread !== -1 ? firstUnread : 0;
+  const lastReadId = getLastReadTopicId() || completed[completed.length - 1];
+  const lastReadIndex = SUJETS.findIndex(s => s.id === lastReadId);
+  currentTopicIndex = lastReadIndex !== -1 ? lastReadIndex : 0;
 }
 
 function renderTopic(index) {

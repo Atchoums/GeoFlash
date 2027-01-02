@@ -118,6 +118,20 @@ class FrontendStructureTests(unittest.TestCase):
         self.assertIn("cache: 'reload'", sw)
         self.assertIn("self.skipWaiting()", sw)
 
+    def test_home_opens_on_last_read_topic(self):
+        app = (ROOT / "js" / "app.js").read_text(encoding="utf-8")
+        storage = (ROOT / "js" / "storage.js").read_text(encoding="utf-8")
+        data = (ROOT / "js" / "data.js").read_text(encoding="utf-8")
+
+        # L'accueil s'ouvre sur le dernier sujet lu, plus sur le
+        # premier non lu (qui ramenait au Jour 1).
+        self.assertIn("getLastReadTopicId()", app)
+        self.assertNotIn("firstUnread", app)
+        self.assertIn("LAST_READ_TOPIC", data)
+        self.assertIn("localStorage.setItem(STORAGE_KEYS.LAST_READ_TOPIC, topicId);", storage)
+        # Un nouveau joueur sans lecture commence au Jour 1.
+        self.assertIn("currentTopicIndex = lastReadIndex !== -1 ? lastReadIndex : 0;", app)
+
     def test_shop_items_have_unique_monument_emblems_precached_for_offline_use(self):
         data_module = (ROOT / "js" / "data.js").read_text(encoding="utf-8")
         items = re.findall(

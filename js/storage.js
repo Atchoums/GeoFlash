@@ -49,6 +49,10 @@ export function getGradeInfo(xp) {
   return { current, next, progress, level: currentIdx + 1 };
 }
 
+export function getLastReadTopicId() {
+  return localStorage.getItem(STORAGE_KEYS.LAST_READ_TOPIC) || null;
+}
+
 export function markTopicCompleted(topicId) {
   const completed = getCompletedTopics();
   const isFirstTime = !completed.includes(topicId);
@@ -57,6 +61,10 @@ export function markTopicCompleted(topicId) {
     completed.push(topicId);
     localStorage.setItem(STORAGE_KEYS.COMPLETED_TOPICS, JSON.stringify(completed));
   }
+
+  // Dernier sujet lu (y compris en relecture) : c'est celui
+  // affiché par défaut à l'ouverture de l'application.
+  localStorage.setItem(STORAGE_KEYS.LAST_READ_TOPIC, topicId);
 
   if (typeof window.syncProgressToCloud === 'function') window.syncProgressToCloud();
   return isFirstTime;
